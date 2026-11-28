@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.ComponentModel;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using CommunityToolkit.Mvvm.Input;
@@ -29,9 +30,11 @@ internal sealed class TrayIconController : IDisposable
     private readonly Action _showSettings;
     private readonly Action _showAbout;
     private readonly Action _exit;
-    private readonly DrawingIcon _normalIcon;
-    private readonly DrawingIcon _mutedIcon;
-    private readonly DrawingIcon _updateIcon;
+    private readonly int _iconSize;
+    private readonly byte[] _normalIcon;
+    private readonly byte[] _mutedIcon;
+    private readonly byte[] _updateIcon;
+    private byte[]? _currentIcon;
 
     public TrayIconController(
         MainViewModel viewModel,
@@ -50,14 +53,13 @@ internal sealed class TrayIconController : IDisposable
         _showSettings = showSettings;
         _exit = exit;
 
-        var size = SystemMetrics.SmallIconSize;
-        _normalIcon = LoadIcon("tray.ico", size);
-        _mutedIcon = LoadIcon("tray-muted.ico", size);
-        _updateIcon = LoadIcon("tray-update.ico", size);
+        _iconSize = SystemMetrics.SmallIconSize;
+        _normalIcon = LoadIconData("tray.ico");
+        _mutedIcon = LoadIconData("tray-muted.ico");
+        _updateIcon = LoadIconData("tray-update.ico");
 
         _taskbarIcon = new TaskbarIcon
         {
-            Icon = _normalIcon,
             NoLeftClickDelay = true,
             LeftClickCommand = new RelayCommand(showWindow),
             ContextMenu = new ContextMenu(),
@@ -80,17 +82,32 @@ internal sealed class TrayIconController : IDisposable
         _updates.PropertyChanged -= OnStateChanged;
         LocalizationManager.Instance.PropertyChanged -= OnStateChanged;
         _taskbarIcon.Dispose();
-        _normalIcon.Dispose();
-        _mutedIcon.Dispose();
-        _updateIcon.Dispose();
     }
 
-    private static DrawingIcon LoadIcon(string fileName, int size)
+    private static byte[] LoadIconData(string fileName)
     {
         var resource = Application.GetResourceStream(new Uri($"pack://application:,,,/Assets/{fileName}"))
             ?? throw new InvalidOperationException($"Icon resource {fileName} not found.");
         using var stream = resource.Stream;
-        return new DrawingIcon(stream, size, size);
+        using var copy = new MemoryStream();
+        stream.CopyTo(copy);
+        return copy.ToArray();
+    }
+
+    /// <summary>
+    /// Shows one of the tray icon variants. TaskbarIcon disposes the previous Icon object when the
+    /// property changes, so every change gets a new Icon instance created from the resource bytes.
+    /// </summary>
+    private void SetIcon(byte[] iconData)
+    {
+        if (ReferenceEquals(iconData, _currentIcon))
+        {
+            return;
+        }
+
+        _currentIcon = iconData;
+        using var stream = new MemoryStream(iconData);
+        _taskbarIcon.Icon = new DrawingIcon(stream, _iconSize, _iconSize);
     }
 
     /// <summary>Underscores would be treated as access keys in menu headers.</summary>
@@ -104,9 +121,9 @@ internal sealed class TrayIconController : IDisposable
         var microphone = _viewModel.Microphone;
 
         // The muted state matters more than an available update.
-        _taskbarIcon.Icon = microphone.IsAvailable && microphone.IsMuted
+        SetIcon(microphone.IsAvailable && microphone.IsMuted
             ? _mutedIcon
-            : _updates.IsUpdateAvailable ? _updateIcon : _normalIcon;
+            : _updates.IsUpdateAvailable ? _updateIcon : _normalIcon);
 
         var output = loc.Format("Tray_ToolTipOutput", _viewModel.CurrentOutputName ?? "–");
         var mic = !microphone.IsAvailable
