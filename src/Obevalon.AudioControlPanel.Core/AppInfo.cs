@@ -22,6 +22,11 @@ public static class AppInfo
 
     public const string LicenseUrl = RepositoryUrl + "/blob/main/LICENSE";
 
+    // Uri versions for XAML: Hyperlink.NavigateUri is a Uri and x:Static values are not type-converted.
+    public static Uri RepositoryUri { get; } = new(RepositoryUrl);
+
+    public static Uri LicenseUri { get; } = new(LicenseUrl);
+
     /// <summary>Application version, e.g. "1.2.0" or "0.0.0-dev" for local builds.</summary>
     public static string Version { get; } = ReadVersion(Assembly.GetEntryAssembly() ?? typeof(AppInfo).Assembly);
 

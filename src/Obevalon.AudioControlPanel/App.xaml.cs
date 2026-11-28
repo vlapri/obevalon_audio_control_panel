@@ -43,6 +43,7 @@ public partial class App : Application
     private UpdateNotificationWindow? _updateWindow;
     private AboutWindow? _aboutWindow;
     private bool _exiting;
+    private bool _started;
 
     internal StartupOptions Options { get; private set; } = new();
 
@@ -141,6 +142,7 @@ public partial class App : Application
         }
 
         _updates.StartAutomaticChecks();
+        _started = true;
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -396,6 +398,13 @@ public partial class App : Application
         AppLog.Error("Unhandled UI exception", e.Exception);
         ShowError(LocalizationManager.Instance.Format("Error_Unexpected_Message", e.Exception.Message));
         e.Handled = true;
+
+        // A failure during startup would otherwise leave a process without window and tray icon.
+        if (!_started)
+        {
+            _exiting = true;
+            Shutdown(1);
+        }
     }
 
     private static void ShowError(string message) =>

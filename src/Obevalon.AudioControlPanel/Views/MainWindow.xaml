@@ -267,7 +267,7 @@
 
     <!-- Footer -->
     <TextBlock Margin="0,16,0,0" Style="{StaticResource SecondaryText}">
-      <Run Text="{x:Static core:AppInfo.Author}" /><Run Text=" · " /><Run Text="{x:Static core:AppInfo.LicenseName}" /><Run Text=" · " /><Hyperlink NavigateUri="{x:Static core:AppInfo.RepositoryUrl}" RequestNavigate="OnRequestNavigate"><Run Text="{loc:Loc Common_Repository}" /></Hyperlink>
+      <Run Text="{x:Static core:AppInfo.Author}" /><Run Text=" · " /><Run Text="{x:Static core:AppInfo.LicenseName}" /><Run Text=" · " /><Hyperlink NavigateUri="{x:Static core:AppInfo.RepositoryUri}" RequestNavigate="OnRequestNavigate"><Run Text="{loc:Loc Common_Repository}" /></Hyperlink>
     </TextBlock>
   </StackPanel>
 </Window>

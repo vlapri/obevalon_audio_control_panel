@@ -33,7 +33,7 @@
       <Run Text="{loc:Loc Common_Author}" /><Run Text=": " /><Run Text="{x:Static core:AppInfo.Author}" FontWeight="SemiBold" />
     </TextBlock>
     <TextBlock Margin="0,4,0,0">
-      <Hyperlink NavigateUri="{x:Static core:AppInfo.RepositoryUrl}" RequestNavigate="OnRequestNavigate">
+      <Hyperlink NavigateUri="{x:Static core:AppInfo.RepositoryUri}" RequestNavigate="OnRequestNavigate">
         <Run Text="{loc:Loc Common_Repository}" />
       </Hyperlink>
     </TextBlock>
@@ -41,7 +41,7 @@
     <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Style="{StaticResource SecondaryText}" FontSize="12"
                Text="{loc:Loc About_LicenseText}" />
     <TextBlock Margin="0,4,0,0">
-      <Hyperlink NavigateUri="{x:Static core:AppInfo.LicenseUrl}" RequestNavigate="OnRequestNavigate">
+      <Hyperlink NavigateUri="{x:Static core:AppInfo.LicenseUri}" RequestNavigate="OnRequestNavigate">
         <Run Text="{loc:Loc About_ViewLicense}" />
       </Hyperlink>
     </TextBlock>
