@@ -107,8 +107,11 @@ Pro přehrávání zvuku během testu stačí třeba video na YouTube.
 - [ ] (Windows 10) Vzhled je v pořádku i bez efektu Mica.
 
 ## M7 – Klávesové zkratky
-- [ ] Ve výchozím stavu není přiřazená žádná zkratka.
-- [ ] V Nastavení: klik do pole a stisk např. `Ctrl+Alt+A` zapíše zkratku; Backspace nebo křížek ji smaže; samotný Shift+písmeno nebo samotné písmeno se nepřijme.
+- [ ] Ve výchozím stavu jsou zkratky předvyplněné (`Ctrl+Alt+O`, `Ctrl+Alt+M`, `Ctrl+Alt+P`), ale vypnuté (nezaškrtnuté) a nereagují.
+- [ ] Zaškrtnutím se zkratka zapne (po zavření Nastavení funguje), odškrtnutím vypne.
+- [ ] Klik do pole a stisk např. `Ctrl+Alt+A` zkratku změní; Backspace ji smaže (zapnutá zkratka bez kombinace ukáže upozornění); samotný Shift+písmeno nebo samotné písmeno se nepřijme.
+- [ ] „Obnovit výchozí zkratky“ vrátí výchozí kombinace a všechny vypne.
+- [ ] Nastavení z verze 0.9.x s ručně přiřazenou zkratkou: po aktualizaci zůstane zkratka zapnutá.
 - [ ] Po zavření Nastavení fungují zkratky v celých Windows (i když je okno aplikace schované):
   - „Další výstup“ přepne výstup,
   - „Ztlumit / zapnout mikrofon“ přepne mikrofon (změní se i ikona v systray),
@@ -149,3 +152,9 @@ Předpoklad: secret `UPDATE_SIGNING_KEY` je nastavený a existují dvě vydání
 - [ ] Vlastnosti `OACP.exe` → *Digitální podpisy*: podpis „SignPath Foundation“, stav platný.
 - [ ] Se zapnutým Inteligentním řízením aplikací se podepsané `OACP.exe` spustí.
 - [ ] Automatická aktualizace na podepsanou verzi proběhne i se zapnutým Inteligentním řízením aplikací.
+
+## Ovládání Windows a ukončení (F3.8)
+- [ ] „Nastavení zvuku“ v hlavním okně i v nabídce v systray otevře *Nastavení → Systém → Zvuk*.
+- [ ] „Otevřít směšovač hlasitosti“ otevře směšovač hlasitosti (Windows 10: Hlasitost aplikací a předvolby zařízení).
+- [ ] Tlačítko s ikonou vypínače v hlavním okně aplikaci ukončí (zmizí i ikona v systray a proces).
+- [ ] V Nastavení se žádný text neořezává (dlouhé popisky zaškrtávátek se zalamují).

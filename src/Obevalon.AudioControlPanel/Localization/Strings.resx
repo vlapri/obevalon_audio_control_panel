@@ -239,16 +239,13 @@ Update it to the current location?</value>
     <value>Keyboard shortcuts</value>
   </data>
   <data name="Settings_HotkeysHint" xml:space="preserve">
-    <value>Click a box and press a combination with Ctrl, Alt or Win. Backspace clears it. Shortcuts work everywhere in Windows.</value>
+    <value>Tick a shortcut to turn it on. To change it, click the box and press a combination with Ctrl, Alt or Win; Backspace clears it. Shortcuts work everywhere in Windows.</value>
   </data>
   <data name="Hotkey_ToggleMic" xml:space="preserve">
     <value>Mute / unmute microphone</value>
   </data>
   <data name="Hotkey_ShowWindow" xml:space="preserve">
     <value>Show window</value>
-  </data>
-  <data name="Hotkey_Clear" xml:space="preserve">
-    <value>Remove shortcut</value>
   </data>
   <data name="Hotkey_InUse" xml:space="preserve">
     <value>This shortcut is used by another application or by Windows.</value>
@@ -360,5 +357,20 @@ Update it to the current location?</value>
   </data>
   <data name="Settings_Logging" xml:space="preserve">
     <value>Write a diagnostic log (logs folder next to the settings)</value>
+  </data>
+  <data name="Sound_Settings" xml:space="preserve">
+    <value>Sound settings</value>
+  </data>
+  <data name="Sound_VolumeMixer" xml:space="preserve">
+    <value>Open volume mixer</value>
+  </data>
+  <data name="Main_Exit" xml:space="preserve">
+    <value>Exit the application</value>
+  </data>
+  <data name="Settings_RestoreDefaultHotkeys" xml:space="preserve">
+    <value>Restore default shortcuts</value>
+  </data>
+  <data name="Hotkey_NoGesture" xml:space="preserve">
+    <value>Enter a key combination first.</value>
   </data>
 </root>

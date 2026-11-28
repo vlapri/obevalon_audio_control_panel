@@ -239,16 +239,13 @@ Nastavit ho na aktuální umístění?</value>
     <value>Klávesové zkratky</value>
   </data>
   <data name="Settings_HotkeysHint" xml:space="preserve">
-    <value>Klikněte do pole a stiskněte kombinaci s Ctrl, Alt nebo Win. Backspace ji smaže. Zkratky fungují v celých Windows.</value>
+    <value>Zaškrtnutím zkratku zapnete. Pro změnu klikněte do pole a stiskněte kombinaci s Ctrl, Alt nebo Win; Backspace ji smaže. Zkratky fungují v celých Windows.</value>
   </data>
   <data name="Hotkey_ToggleMic" xml:space="preserve">
     <value>Ztlumit / zapnout mikrofon</value>
   </data>
   <data name="Hotkey_ShowWindow" xml:space="preserve">
     <value>Zobrazit okno</value>
-  </data>
-  <data name="Hotkey_Clear" xml:space="preserve">
-    <value>Odebrat zkratku</value>
   </data>
   <data name="Hotkey_InUse" xml:space="preserve">
     <value>Tuto zkratku používá jiná aplikace nebo Windows.</value>
@@ -360,5 +357,20 @@ Nastavit ho na aktuální umístění?</value>
   </data>
   <data name="Settings_Logging" xml:space="preserve">
     <value>Zapisovat diagnostický log (složka logs vedle nastavení)</value>
+  </data>
+  <data name="Sound_Settings" xml:space="preserve">
+    <value>Nastavení zvuku</value>
+  </data>
+  <data name="Sound_VolumeMixer" xml:space="preserve">
+    <value>Otevřít směšovač hlasitosti</value>
+  </data>
+  <data name="Main_Exit" xml:space="preserve">
+    <value>Ukončit aplikaci</value>
+  </data>
+  <data name="Settings_RestoreDefaultHotkeys" xml:space="preserve">
+    <value>Obnovit výchozí zkratky</value>
+  </data>
+  <data name="Hotkey_NoGesture" xml:space="preserve">
+    <value>Nejdříve zadejte kombinaci kláves.</value>
   </data>
 </root>
