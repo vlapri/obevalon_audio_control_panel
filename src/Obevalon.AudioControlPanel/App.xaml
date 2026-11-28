@@ -98,6 +98,17 @@
     <!-- Derived controls do not pick up the Fluent implicit style of their base class. -->
     <Style TargetType="controls:HotkeyBox" BasedOn="{StaticResource {x:Type TextBox}}" />
 
+    <!-- Check box whose text wraps instead of being cut off. -->
+    <Style x:Key="WrapCheckBox" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
     <Style x:Key="TextButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
       <Setter Property="Padding" Value="10,4" />
       <Setter Property="MinWidth" Value="72" />

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Globalization;
+using Obevalon.AudioControlPanel.Core.Hotkeys;
 using Obevalon.AudioControlPanel.Core.Localization;
 
 namespace Obevalon.AudioControlPanel.Core.Settings;
@@ -16,6 +17,7 @@ public static class SettingsSerializer
     public const string WindowSection = "Window";
     public const string UpdatesSection = "Updates";
     public const string OutputSectionPrefix = "Output:";
+    public const string EnabledSuffix = "Enabled";
 
     public static AppSettings Read(IniDocument document)
     {
@@ -37,9 +39,18 @@ public static class SettingsSerializer
         settings.MicrophoneDeviceId = GetString(document.GetSection(MicrophoneSection), "DeviceId");
 
         var hotkeys = document.GetSection(HotkeysSection);
-        settings.Hotkeys.NextOutput = GetString(hotkeys, "NextOutput");
-        settings.Hotkeys.ToggleMicMute = GetString(hotkeys, "ToggleMicMute");
-        settings.Hotkeys.ShowWindow = GetString(hotkeys, "ShowWindow");
+        foreach (var action in HotkeySettings.Actions)
+        {
+            var binding = settings.Hotkeys[action];
+
+            // A missing key keeps the default gesture; an empty value means "no gesture".
+            if (hotkeys?.GetValue(action.ToString()) is { } gesture)
+            {
+                binding.Gesture = string.IsNullOrWhiteSpace(gesture) ? null : gesture.Trim();
+            }
+
+            binding.Enabled = GetBool(hotkeys, action + EnabledSuffix) ?? false;
+        }
 
         var window = document.GetSection(WindowSection);
         settings.WindowLeft = GetDouble(window, "Left");
@@ -77,10 +88,13 @@ public static class SettingsSerializer
             .SetValue("DeviceId", settings.MicrophoneDeviceId, "empty = system default microphone");
 
         var hotkeys = document.GetOrAddSection(HotkeysSection);
-        hotkeys.Comment = "e.g. Ctrl+Alt+A; empty = not assigned";
-        hotkeys.SetValue("NextOutput", settings.Hotkeys.NextOutput);
-        hotkeys.SetValue("ToggleMicMute", settings.Hotkeys.ToggleMicMute);
-        hotkeys.SetValue("ShowWindow", settings.Hotkeys.ShowWindow);
+        hotkeys.Comment = "Gesture e.g. Ctrl+Alt+O; <Action>Enabled=true activates it";
+        foreach (var action in HotkeySettings.Actions)
+        {
+            var binding = settings.Hotkeys[action];
+            hotkeys.SetValue(action.ToString(), binding.Gesture);
+            hotkeys.SetValue(action + EnabledSuffix, Format(binding.Enabled));
+        }
 
         var window = document.GetOrAddSection(WindowSection);
         window.SetValue("Left", Format(settings.WindowLeft));

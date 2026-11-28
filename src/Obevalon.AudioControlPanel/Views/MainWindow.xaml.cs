@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Navigation;
+using Obevalon.AudioControlPanel.Platform.Shell;
 using Obevalon.AudioControlPanel.ViewModels;
 
 namespace Obevalon.AudioControlPanel.Views;
@@ -63,6 +64,12 @@ public partial class MainWindow : Window
     private void OnSettingsClick(object sender, RoutedEventArgs e) => ((App)Application.Current).ShowSettings();
 
     private void OnAboutClick(object sender, RoutedEventArgs e) => ((App)Application.Current).ShowAbout();
+
+    private void OnExitClick(object sender, RoutedEventArgs e) => ((App)Application.Current).ExitApplication();
+
+    private void OnSoundSettingsClick(object sender, RoutedEventArgs e) => WindowsSettings.OpenSoundSettings();
+
+    private void OnVolumeMixerClick(object sender, RoutedEventArgs e) => WindowsSettings.OpenVolumeMixer();
 
     private void OnRequestNavigate(object sender, RequestNavigateEventArgs e)
     {

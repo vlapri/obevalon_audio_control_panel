@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+using Obevalon.AudioControlPanel.Core.Hotkeys;
 using Obevalon.AudioControlPanel.Core.Settings;
 
 namespace Obevalon.AudioControlPanel.Core.Tests;
@@ -18,7 +19,10 @@ public class SettingsSerializerTests
         Assert.False(settings.ShowHiddenDevices);
         Assert.False(settings.Logging);
         Assert.Null(settings.MicrophoneDeviceId);
-        Assert.Null(settings.Hotkeys.NextOutput);
+        Assert.Equal("Ctrl+Alt+O", settings.Hotkeys[HotkeyAction.NextOutput].Gesture);
+        Assert.Equal("Ctrl+Alt+M", settings.Hotkeys[HotkeyAction.ToggleMicMute].Gesture);
+        Assert.Equal("Ctrl+Alt+P", settings.Hotkeys[HotkeyAction.ShowWindow].Gesture);
+        Assert.All(HotkeySettings.Actions, a => Assert.False(settings.Hotkeys[a].Enabled));
         Assert.True(settings.Updates.AutoCheck);
         Assert.Empty(settings.Outputs);
     }
@@ -39,9 +43,10 @@ public class SettingsSerializerTests
             WindowLeft = 120.5,
             WindowTop = -30,
         };
-        original.Hotkeys.NextOutput = "Ctrl+Alt+A";
-        original.Hotkeys.ToggleMicMute = "Ctrl+Alt+M";
-        original.Hotkeys.ShowWindow = "Win+Shift+O";
+        original.Hotkeys[HotkeyAction.NextOutput].Gesture = "Ctrl+Alt+A";
+        original.Hotkeys[HotkeyAction.NextOutput].Enabled = true;
+        original.Hotkeys[HotkeyAction.ToggleMicMute].Gesture = null;
+        original.Hotkeys[HotkeyAction.ShowWindow].Gesture = "Win+Shift+O";
         original.Updates.AutoCheck = false;
         original.Updates.LastCheckUtc = new DateTimeOffset(2026, 11, 27, 10, 30, 0, TimeSpan.Zero);
         original.Updates.SkippedVersion = "1.2.0";
@@ -68,9 +73,12 @@ public class SettingsSerializerTests
         Assert.Equal("{0.0.1.00000000}.{mic}", read.MicrophoneDeviceId);
         Assert.Equal(120.5, read.WindowLeft);
         Assert.Equal(-30, read.WindowTop);
-        Assert.Equal("Ctrl+Alt+A", read.Hotkeys.NextOutput);
-        Assert.Equal("Ctrl+Alt+M", read.Hotkeys.ToggleMicMute);
-        Assert.Equal("Win+Shift+O", read.Hotkeys.ShowWindow);
+        Assert.Equal("Ctrl+Alt+A", read.Hotkeys[HotkeyAction.NextOutput].Gesture);
+        Assert.True(read.Hotkeys[HotkeyAction.NextOutput].Enabled);
+        Assert.Null(read.Hotkeys[HotkeyAction.ToggleMicMute].Gesture);
+        Assert.False(read.Hotkeys[HotkeyAction.ToggleMicMute].Enabled);
+        Assert.Equal("Win+Shift+O", read.Hotkeys[HotkeyAction.ShowWindow].Gesture);
+        Assert.False(read.Hotkeys[HotkeyAction.ShowWindow].Enabled);
         Assert.False(read.Updates.AutoCheck);
         Assert.Equal(original.Updates.LastCheckUtc, read.Updates.LastCheckUtc);
         Assert.Equal("1.2.0", read.Updates.SkippedVersion);
@@ -163,6 +171,6 @@ public class SettingsSerializerTests
 
         Assert.Equal("1", document.GetValue("Output:second", "Order"));
         Assert.Equal("2", document.GetValue("Output:first", "Order"));
-        Assert.Equal("1", document.GetValue("General", "SettingsVersion"));
+        Assert.Equal("2", document.GetValue("General", "SettingsVersion"));
     }
 }

@@ -37,9 +37,14 @@ public sealed class HotkeyManager : IDisposable
     {
         UnregisterAll();
         _gestures.Clear();
-        Add(HotkeyAction.NextOutput, settings.NextOutput);
-        Add(HotkeyAction.ToggleMicMute, settings.ToggleMicMute);
-        Add(HotkeyAction.ShowWindow, settings.ShowWindow);
+        foreach (var action in HotkeySettings.Actions)
+        {
+            var binding = settings[action];
+            if (binding.Enabled)
+            {
+                Add(action, binding.Gesture);
+            }
+        }
         if (!_suspended)
         {
             RegisterAll();

@@ -179,6 +179,15 @@ internal sealed class TrayIconController : IDisposable
             IsEnabled = microphone.IsAvailable,
         });
 
+        // Same shortcuts as the Windows volume icon offers.
+        menu.Items.Add(new Separator());
+        var mixer = new MenuItem { Header = loc["Sound_VolumeMixer"] };
+        mixer.Click += (_, _) => WindowsSettings.OpenVolumeMixer();
+        menu.Items.Add(mixer);
+        var soundSettings = new MenuItem { Header = loc["Sound_Settings"] };
+        soundSettings.Click += (_, _) => WindowsSettings.OpenSoundSettings();
+        menu.Items.Add(soundSettings);
+
         menu.Items.Add(new Separator());
         var open = new MenuItem { Header = loc["Tray_Open"], FontWeight = FontWeights.SemiBold };
         open.Click += (_, _) => _showWindow();

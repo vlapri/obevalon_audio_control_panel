@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+using Obevalon.AudioControlPanel.Core.Hotkeys;
 using Obevalon.AudioControlPanel.Core.Localization;
 
 namespace Obevalon.AudioControlPanel.Core.Settings;
@@ -16,7 +17,8 @@ public enum ThemeMode
 public sealed class AppSettings
 {
     /// <summary>Version of the settings format written by this build.</summary>
-    public const int CurrentSettingsVersion = 1;
+    /// <remarks>2: hotkeys have default gestures and separate *Enabled flags.</remarks>
+    public const int CurrentSettingsVersion = 2;
 
     public int SettingsVersion { get; set; } = CurrentSettingsVersion;
 
@@ -56,14 +58,44 @@ public sealed class AppSettings
         Outputs.Find(o => string.Equals(o.Id, deviceId, StringComparison.OrdinalIgnoreCase));
 }
 
-/// <summary>Global hotkeys as text, e.g. "Ctrl+Alt+A"; null or empty = not assigned.</summary>
+/// <summary>
+/// Global hotkeys (SPEC §3.5): every action has a gesture (pre-filled with a default) and an
+/// "enabled" flag. All hotkeys are disabled by default.
+/// </summary>
 public sealed class HotkeySettings
 {
-    public string? NextOutput { get; set; }
+    private readonly Dictionary<HotkeyAction, HotkeyBinding> _bindings = [];
 
-    public string? ToggleMicMute { get; set; }
+    public HotkeySettings() => ResetToDefaults();
 
-    public string? ShowWindow { get; set; }
+    /// <summary>Default gestures, shown pre-filled but disabled.</summary>
+    public static IReadOnlyDictionary<HotkeyAction, string> Defaults { get; } = new Dictionary<HotkeyAction, string>
+    {
+        [HotkeyAction.NextOutput] = "Ctrl+Alt+O",
+        [HotkeyAction.ToggleMicMute] = "Ctrl+Alt+M",
+        [HotkeyAction.ShowWindow] = "Ctrl+Alt+P",
+    };
+
+    public static IReadOnlyList<HotkeyAction> Actions { get; } = Enum.GetValues<HotkeyAction>();
+
+    public HotkeyBinding this[HotkeyAction action] => _bindings[action];
+
+    /// <summary>Restores the default gestures and disables all hotkeys.</summary>
+    public void ResetToDefaults()
+    {
+        foreach (var action in Actions)
+        {
+            _bindings[action] = new HotkeyBinding { Gesture = Defaults[action], Enabled = false };
+        }
+    }
+}
+
+/// <summary>Gesture text such as "Ctrl+Alt+O" (null = none) and whether the hotkey is active.</summary>
+public sealed class HotkeyBinding
+{
+    public string? Gesture { get; set; }
+
+    public bool Enabled { get; set; }
 }
 
 public sealed class UpdateSettings

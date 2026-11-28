@@ -91,6 +91,8 @@ klávesovými zkratkami.
   - „Další výstup“,
   - „Ztlumit mikrofon“ / „Zapnout mikrofon“,
   - oddělovač,
+  - „Otevřít směšovač hlasitosti“, „Nastavení zvuku“ (stránky Nastavení Windows),
+  - oddělovač,
   - „Otevřít“, „Nastavení“, „O aplikaci“,
   - oddělovač,
   - „Ukončit“.
@@ -100,6 +102,8 @@ klávesovými zkratkami.
 - **F3.6** Spuštění s parametrem `--tray` (používá autostart) → start rovnou do systray
   bez zobrazení okna.
 - **F3.7** **Jediná instance**: druhé spuštění pouze aktivuje okno běžící instance a skončí.
+- **F3.8** Hlavní okno má tlačítka **„Nastavení zvuku“** (`ms-settings:sound`), **„Otevřít směšovač hlasitosti“**
+  (`ms-settings:apps-volume`) a **„Ukončit aplikaci“**.
 
 ### 3.4 Autostart
 
@@ -117,7 +121,10 @@ klávesovými zkratkami.
 
 - **F5.1** Akce: *Další výstup*, *Přepnout mute mikrofonu*, *Zobrazit okno*.
   (Rozšiřitelné, např. později zkratka pro konkrétní zařízení.)
-- **F5.2** Ve výchozím stavu **žádná zkratka není přiřazena**.
+- **F5.2** Každá zkratka má **předvyplněnou výchozí kombinaci** (*Další výstup* `Ctrl+Alt+O`,
+  *Ztlumit/zapnout mikrofon* `Ctrl+Alt+M`, *Zobrazit okno* `Ctrl+Alt+P`) a **zaškrtávátko „zapnuto“**.
+  Ve výchozím stavu jsou **všechny vypnuté**. Tlačítko **„Obnovit výchozí zkratky“** vrátí výchozí
+  kombinace a všechny vypne.
 - **F5.3** Nastavení zkratky zachycením stisknuté kombinace (modifikátor + klávesa).
 - **F5.4** Pokud registrace selže (zkratku používá jiná aplikace), zobrazit chybu u dané zkratky.
 
@@ -163,9 +170,12 @@ ShowHiddenDevices=false
 DeviceId=                        ; prázdné = systémový výchozí mikrofon
 
 [Hotkeys]
-NextOutput=                      ; např. Ctrl+Alt+A
-ToggleMicMute=                   ; např. Ctrl+Alt+M
-ShowWindow=
+NextOutput=Ctrl+Alt+O             ; kombinace (prázdné = žádná)
+NextOutputEnabled=false           ; zkratka je aktivní
+ToggleMicMute=Ctrl+Alt+M
+ToggleMicMuteEnabled=false
+ShowWindow=Ctrl+Alt+P
+ShowWindowEnabled=false
 
 [Window]
 Left=
@@ -186,7 +196,8 @@ InCycle=true
 Hidden=false
 ```
 
-INI obsahuje klíč `[General] SettingsVersion=<n>`. Když nová verze aplikace změní formát,
+INI obsahuje klíč `[General] SettingsVersion=<n>` (aktuálně 2; verze 2 přidala `*Enabled` u zkratek –
+při převodu z verze 1 zůstanou dříve přiřazené zkratky zapnuté a nepřiřazené dostanou výchozí kombinaci, vypnutou). Když nová verze aplikace změní formát,
 při načtení se nastavení převede (migrace) a uloží s novým číslem verze.
 
 ### 3.9 Automatické aktualizace

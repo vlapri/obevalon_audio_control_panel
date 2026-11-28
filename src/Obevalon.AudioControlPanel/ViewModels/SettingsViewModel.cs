@@ -40,13 +40,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         _microphone = microphone;
         _hotkeys = hotkeys;
 
-        var keys = _settings.Current.Hotkeys;
-        Hotkeys =
-        [
-            CreateHotkey(HotkeyAction.NextOutput, "Outputs_Next", keys.NextOutput),
-            CreateHotkey(HotkeyAction.ToggleMicMute, "Hotkey_ToggleMic", keys.ToggleMicMute),
-            CreateHotkey(HotkeyAction.ShowWindow, "Hotkey_ShowWindow", keys.ShowWindow),
-        ];
+        Hotkeys = [.. HotkeySettings.Actions.Select(a => new HotkeyItemViewModel(a, HotkeyLabelKey(a), ApplyHotkey))];
+        LoadHotkeys();
 
         LanguageOptions =
         [
@@ -147,39 +142,63 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public IReadOnlyList<HotkeyItemViewModel> Hotkeys { get; }
 
-    private HotkeyItemViewModel CreateHotkey(HotkeyAction action, string labelKey, string? text)
+    private static string HotkeyLabelKey(HotkeyAction action) => action switch
     {
-        var gesture = HotkeyGesture.Parse(text)?.ToString() ?? string.Empty;
-        var error = _hotkeys.Failed.Contains(action) ? LocalizationManager.Instance["Hotkey_InUse"] : null;
-        return new HotkeyItemViewModel(action, labelKey, gesture, error, ApplyHotkey);
+        HotkeyAction.NextOutput => "Outputs_Next",
+        HotkeyAction.ToggleMicMute => "Hotkey_ToggleMic",
+        _ => "Hotkey_ShowWindow",
+    };
+
+    /// <summary>Shows the stored hotkeys (and which enabled ones could not be registered).</summary>
+    private void LoadHotkeys()
+    {
+        foreach (var item in Hotkeys)
+        {
+            var binding = _settings.Current.Hotkeys[item.Action];
+            var gesture = HotkeyGesture.Parse(binding.Gesture)?.ToString() ?? string.Empty;
+            var error = binding.Enabled && _hotkeys.Failed.Contains(item.Action) ? LocalizationManager.Instance["Hotkey_InUse"] : null;
+            item.Load(gesture, binding.Enabled, error);
+        }
     }
 
-    /// <summary>Stores a recorded hotkey; returns an error message or null. Hotkeys are re-registered when the window closes.</summary>
-    private string? ApplyHotkey(HotkeyItemViewModel item, string text)
+    /// <summary>
+    /// Stores a changed hotkey (gesture or enabled flag); returns an error message or null.
+    /// Hotkeys are registered again when the settings window closes.
+    /// </summary>
+    private string? ApplyHotkey(HotkeyItemViewModel item)
     {
-        var gesture = HotkeyGesture.Parse(text);
+        var loc = LocalizationManager.Instance;
+        var gesture = HotkeyGesture.Parse(item.Gesture);
         if (gesture is not null && Hotkeys.Any(h => h != item && HotkeyGesture.Parse(h.Gesture) == gesture))
         {
-            return LocalizationManager.Instance["Hotkey_Duplicate"];
+            return loc["Hotkey_Duplicate"];
         }
 
-        var value = gesture?.ToString();
-        var keys = _settings.Current.Hotkeys;
-        switch (item.Action)
-        {
-            case HotkeyAction.NextOutput:
-                keys.NextOutput = value;
-                break;
-            case HotkeyAction.ToggleMicMute:
-                keys.ToggleMicMute = value;
-                break;
-            case HotkeyAction.ShowWindow:
-                keys.ShowWindow = value;
-                break;
-        }
-
+        var binding = _settings.Current.Hotkeys[item.Action];
+        binding.Gesture = gesture?.ToString();
+        binding.Enabled = item.IsEnabled;
         SaveSettings();
-        return gesture is not null && !_hotkeys.IsAvailable(gesture) ? LocalizationManager.Instance["Hotkey_InUse"] : null;
+
+        if (!item.IsEnabled)
+        {
+            return null;
+        }
+
+        if (gesture is null)
+        {
+            return loc["Hotkey_NoGesture"];
+        }
+
+        return _hotkeys.IsAvailable(gesture) ? null : loc["Hotkey_InUse"];
+    }
+
+    /// <summary>Default gestures, all disabled.</summary>
+    [RelayCommand]
+    private void RestoreDefaultHotkeys()
+    {
+        _settings.Current.Hotkeys.ResetToDefaults();
+        SaveSettings();
+        LoadHotkeys();
     }
 
     // ---- Updates ----
