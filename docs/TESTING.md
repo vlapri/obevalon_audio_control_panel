@@ -77,6 +77,7 @@ Pro přehrávání zvuku během testu stačí třeba video na YouTube.
 - [ ] Pravý klik otevře nabídku: dostupné výstupy (aktuální zaškrtnutý), „Další výstup“, ztlumení mikrofonu, „Otevřít“, „Ukončit“.
 - [ ] Kliknutí na výstup v nabídce ho přepne; „Další výstup“ přepne dokola.
 - [ ] Položka mikrofonu ztlumí/zapne mikrofon; při ztlumení má ikona v systray červený odznak.
+- [ ] Opakované ztlumení a zapnutí mikrofonu (tlačítkem, z nabídky i zkratkou) mění ikonu v systray tam a zpět bez chyby.
 - [ ] Tooltip ikony ukazuje aktuální výstup a stav mikrofonu a mění se s nimi.
 - [ ] Minimalizace okna ho schová do systray (nezůstane na hlavním panelu).
 - [ ] Zavření okna křížkem ho schová do systray; „Ukončit“ v nabídce aplikaci opravdu ukončí (proces zmizí ze Správce úloh).
